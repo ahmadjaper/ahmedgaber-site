@@ -13,3 +13,6 @@
 .pf-proj-id{min-width:0}
 .pf-proj-id .pf-proj-name{margin:0}
 .pf-proj-id .pf-proj-sub{margin:3px 0 0}
+
+.pf-byline{margin:12px 0 0;font-size:13.5px;color:var(--pf-muted);letter-spacing:.005em}
+.pf[dir=rtl] .pf-byline{letter-spacing:0}
