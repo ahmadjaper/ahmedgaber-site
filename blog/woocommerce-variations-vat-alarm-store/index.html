@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WooCommerce variations and Egyptian VAT: how I built Alarm Store</title>
+<meta name="description" content="How I built the Alarm Store WooCommerce catalog in Egypt: 524 product variations across color, storage and SIM, per-combination pricing, Egyptian VAT rules and LiteSpeed caching." />
+<meta name="author" content="Ahmed Gaber" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+<link rel="canonical" href="https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/" />
+<link rel="alternate" hreflang="en" href="https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/" /><link rel="alternate" hreflang="ar" href="https://ahmedgaber.site/ar/blog/woocommerce-variations-vat-alarm-store/" /><link rel="alternate" hreflang="x-default" href="https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ahmed Gaber" />
+<meta property="og:url" content="https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/" />
+<meta property="og:title" content="WooCommerce variations and Egyptian VAT: how I built Alarm Store" />
+<meta property="og:description" content="How I built the Alarm Store WooCommerce catalog in Egypt: 524 product variations across color, storage and SIM, per-combination pricing, Egyptian VAT rules and LiteSpeed caching." />
+<meta property="og:image" content="https://ahmedgaber.site/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="WooCommerce variations and Egyptian VAT: how I built Alarm Store" />
+<meta name="twitter:description" content="How I built the Alarm Store WooCommerce catalog in Egypt: 524 product variations across color, storage and SIM, per-combination pricing, Egyptian VAT rules and LiteSpeed caching." />
+<meta name="theme-color" content="#0a0908" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+<link rel="apple-touch-icon" href="/icon-512.png" />
+<link rel="me" href="https://www.linkedin.com/in/ahmadgaber-wp/" />
+<link rel="me" href="https://github.com/ahmadjaper" />
+<link rel="stylesheet" href="/assets/index-B53mgYRn.css" />
+<style>
+body{background:#0a0908;color:#f7f2ea;margin:0}
+.pf-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.pf-article{max-width:46em;margin:26px 0 0;font-size:16.5px;line-height:1.85}
+.pf-article h2{margin:36px 0 10px;font-size:1.22rem;line-height:1.35;font-weight:800;color:#f7f2ea}
+.pf-article h3{margin:26px 0 8px;font-size:1.05rem;font-weight:700}
+.pf-article p{margin:0 0 15px}
+.pf-article ul,.pf-article ol{margin:0 0 18px;padding-inline-start:1.25em}
+.pf-article li{margin:0 0 9px}
+.pf-article a{color:#8ecdf7;text-decoration:none;border-bottom:1px solid rgba(142,205,247,.35)}
+.pf-article a:hover{border-bottom-color:#8ecdf7}
+.pf-article strong{color:#fff}
+.pf-article code{background:#171512;padding:2px 6px;border-radius:6px;font-size:.9em}
+.pf-artmeta{margin:14px 0 0;color:#a9a29a;font-size:14px}
+.pf-blog-list{display:grid;gap:16px;margin:26px 0 0}
+.pf-blog-item{border:1px solid #232019;border-radius:16px;padding:18px 20px}
+.pf-blog-item h2{margin:0 0 6px;font-size:1.08rem;font-weight:800;line-height:1.4}
+.pf-blog-item h2 a{text-decoration:none}
+.pf-blog-item p{margin:0 0 8px;color:#b9b2a9;font-size:15px;line-height:1.7}
+.pf-blog-item .pf-blog-date{color:#8b847c;font-size:13px}
+.pf-related{margin:34px 0 0;border-top:1px solid #232019;padding-top:22px}
+.pf-related h2{font-size:1.05rem;margin:0 0 12px}
+.pf-related ul{margin:0;padding-inline-start:1.2em}
+.pf-related li{margin:0 0 8px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ahmedgaber.site/#person", "name": "Ahmed Gaber", "alternateName": "أحمد جابر", "url": "https://ahmedgaber.site/", "jobTitle": "WordPress, Shopify & E-commerce Developer", "sameAs": ["https://www.linkedin.com/in/ahmadgaber-wp/", "https://github.com/ahmadjaper", "https://himalayas.app/@ahmedgaber5", "https://nafezly.com/u/ahmadjaper"]}, {"@type": "Article", "@id": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/#article", "headline": "WooCommerce variations and Egyptian VAT: how I built Alarm Store", "description": "How I built the Alarm Store WooCommerce catalog in Egypt: 524 product variations across color, storage and SIM, per-combination pricing, Egyptian VAT rules and LiteSpeed caching.", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://ahmedgaber.site/#person"}, "publisher": {"@id": "https://ahmedgaber.site/#person"}, "mainEntityOfPage": {"@id": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/#webpage"}, "image": ["https://ahmedgaber.site/og-image.png"], "about": {"@type": "WebPage", "url": "https://ahmedgaber.site/work/alarm-store/", "name": "Alarm Store case study"}, "keywords": "WooCommerce developer Egypt"}, {"@type": "WebPage", "@id": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/#webpage", "url": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/", "name": "WooCommerce variations and Egyptian VAT: how I built Alarm Store", "inLanguage": "en", "isPartOf": {"@id": "https://ahmedgaber.site/#website"}, "breadcrumb": {"@id": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/#breadcrumb"}}, {"@type": "WebSite", "@id": "https://ahmedgaber.site/#website", "url": "https://ahmedgaber.site/", "name": "Ahmed Gaber", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedgaber.site/#person"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedgaber.site/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ahmedgaber.site/blog/"}, {"@type": "ListItem", "position": 3, "name": "WooCommerce variations and Egyptian VAT: how I built Alarm Store", "item": "https://ahmedgaber.site/blog/woocommerce-variations-vat-alarm-store/"}]}]}</script>
+</head>
+<body>
+<div class="pf" dir="ltr" lang="en">
+<header class="pf-nav"><div class="pf-wrap pf-nav-in"><a href="/" class="pf-logo" aria-label="Ahmed Gaber"><span class="pf-logo-mark">AG</span><span class="pf-logo-text">Ahmed Gaber</span></a><nav class="pf-tabs" aria-label="Main"><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav><div class="pf-nav-actions"><a href="/ar/blog/woocommerce-variations-vat-alarm-store" class="pf-lang" title="Language">العربية</a><a href="/contact/" class="pf-hire">Hire me<span aria-hidden="true">↗</span></a></div></div></header>
+<main class="pf-main"><section class="pf-sec"><div class="pf-wrap">
+<p class="pf-eyebrow"><a href="/blog/">Blog</a></p>
+<h1 class="pf-h2">WooCommerce variations and Egyptian VAT: how I built Alarm Store</h1>
+<p class="pf-sub">An Apple products store where every phone is sold in several colors and storage sizes, with SIM and tax options on top, and every combination has its own price and tax treatment. Here is how the catalog is built.</p>
+<p class="pf-artmeta">Ahmed Gaber · 27 December 2026 · <a href="/work/alarm-store/">Case study: Alarm Store case study</a></p>
+<article class="pf-article">
+<p>Alarm Store sells the Apple lineup online: iPhone, MacBook, iPad, Apple Watch, AirPods and accessories. What makes it more than a product list is that almost nothing is sold as one fixed item. The same phone is sold in several colors, several storage sizes and more than one SIM option, and each of those combinations carries its own price.</p>
+<p>Today the store runs <strong>524 product variations</strong>, and I still price and publish every new launch on it. This is how the catalog is put together, and where the work actually sits.</p>
+
+<h2>One phone is not one product</h2>
+<p>A single model can be four colors times four storage sizes before tax and SIM options are counted. That is sixteen price points for one device. If the store were built with a separate simple product for each combination, the product list would become unmanageable and every price change would mean editing sixteen products by hand.</p>
+<p>WooCommerce variable products solve this by keeping one parent product and putting the differences in attributes. The customer picks color, then storage, then the SIM option, and WooCommerce resolves the matching variation.</p>
+
+<h2>The attribute set</h2>
+<ul>
+<li><strong>Color</strong> and <strong>storage</strong> are the two attributes that change the price on almost every device.</li>
+<li><strong>SIM</strong> options apply to phones only, so the attribute set is not identical across categories.</li>
+</ul>
+<p>The important part is not creating the attributes, it is deciding which ones stack and in what order. Get that wrong and you end up with variations nobody can buy.</p>
+
+<h2>Pricing per combination</h2>
+<p>Prices are set on the variation, not on the parent. A 256 GB model in one color is not the same price as the 512 GB model in the same color, and a SIM option moves the price again. Setting prices at the variation level is what keeps the store honest when Apple changes a price or a device is discontinued.</p>
+
+<h2>Egyptian VAT</h2>
+<p>The store sells to retail customers and also handles transactions that are tax-exempt. That means VAT cannot be a single flat setting applied to everything. The rules are configured so retail sales calculate VAT correctly and exempt transactions do not add it.</p>
+<p>This is the part that most often goes wrong in a quick build: tax is configured once at the start and never revisited, then a customer with a different tax status gets the wrong total. Here it was configured deliberately for both cases.</p>
+
+<h2>Keeping it fast</h2>
+<p>Variable products are heavier than simple ones. A category page has to resolve prices across many variations, and the product page loads a variation table on top of the usual theme and plugins. The store runs on LiteSpeed caching on Hostinger, which keeps the cached pages fast while the dynamic parts still work.</p>
+
+<h2>The maintenance that never stops</h2>
+<p>An Apple catalog changes on Apple's schedule, not the store's. Every launch means a new parent product, the right attribute set, prices for each combination, and stock per variation. That routine is part of the job: a store like this is not finished at launch, it is maintained every month.</p>
+
+<h2>If you are building something similar</h2>
+<ul>
+<li>Decide the attributes before you create products. Adding another axis later means reworking every variation.</li>
+<li>Set prices on the variation, never on the parent.</li>
+<li>Configure VAT for every tax status you actually serve, not just the default one.</li>
+<li>Test the checkout on a real phone, not only on desktop.</li>
+<li>Plan for the monthly update routine from day one.</li>
+</ul>
+<p>I build and maintain WooCommerce stores in Egypt and remotely. If you are opening an electronics or Apple store and want the catalog structured properly before you add products, <a href="/contact/">tell me what you are selling</a>.</p>
+</article>
+<div class="pf-related"><h2>More notes</h2><ul><li><a href="/blog/forbed-pagespeed-50-to-90/">From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed</a></li><li><a href="/blog/woocommerce-filters-indexing/">Why WooCommerce filters break indexing, and how I fixed it on Forbed</a></li><li><a href="/blog/arabic-rtl-woocommerce-checklist/">Arabic RTL in WooCommerce and WordPress: the checklist I use</a></li></ul></div>
+</div></section></main>
+<footer class="pf-footer"><div class="pf-wrap pf-footer-in"><span>© 2026 Ahmed Gaber · Cairo, Egypt</span><span>Built and maintained by me.</span></div></footer>
+</div>
+</body>
+</html>

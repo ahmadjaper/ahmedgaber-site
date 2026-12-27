@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed</title>
+<meta name="description" content="How I took a WooCommerce store in Egypt from the 50s to 90+ on mobile PageSpeed: caching, WebP images, critical CSS, deferred JavaScript, and moving the filtering off an unstable plugin." />
+<meta name="author" content="Ahmed Gaber" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+<link rel="canonical" href="https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/" />
+<link rel="alternate" hreflang="en" href="https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/" /><link rel="alternate" hreflang="ar" href="https://ahmedgaber.site/ar/blog/forbed-pagespeed-50-to-90/" /><link rel="alternate" hreflang="x-default" href="https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ahmed Gaber" />
+<meta property="og:url" content="https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/" />
+<meta property="og:title" content="From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed" />
+<meta property="og:description" content="How I took a WooCommerce store in Egypt from the 50s to 90+ on mobile PageSpeed: caching, WebP images, critical CSS, deferred JavaScript, and moving the filtering off an unstable plugin." />
+<meta property="og:image" content="https://ahmedgaber.site/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed" />
+<meta name="twitter:description" content="How I took a WooCommerce store in Egypt from the 50s to 90+ on mobile PageSpeed: caching, WebP images, critical CSS, deferred JavaScript, and moving the filtering off an unstable plugin." />
+<meta name="theme-color" content="#0a0908" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+<link rel="apple-touch-icon" href="/icon-512.png" />
+<link rel="me" href="https://www.linkedin.com/in/ahmadgaber-wp/" />
+<link rel="me" href="https://github.com/ahmadjaper" />
+<link rel="stylesheet" href="/assets/index-B53mgYRn.css" />
+<style>
+body{background:#0a0908;color:#f7f2ea;margin:0}
+.pf-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.pf-article{max-width:46em;margin:26px 0 0;font-size:16.5px;line-height:1.85}
+.pf-article h2{margin:36px 0 10px;font-size:1.22rem;line-height:1.35;font-weight:800;color:#f7f2ea}
+.pf-article h3{margin:26px 0 8px;font-size:1.05rem;font-weight:700}
+.pf-article p{margin:0 0 15px}
+.pf-article ul,.pf-article ol{margin:0 0 18px;padding-inline-start:1.25em}
+.pf-article li{margin:0 0 9px}
+.pf-article a{color:#8ecdf7;text-decoration:none;border-bottom:1px solid rgba(142,205,247,.35)}
+.pf-article a:hover{border-bottom-color:#8ecdf7}
+.pf-article strong{color:#fff}
+.pf-article code{background:#171512;padding:2px 6px;border-radius:6px;font-size:.9em}
+.pf-artmeta{margin:14px 0 0;color:#a9a29a;font-size:14px}
+.pf-blog-list{display:grid;gap:16px;margin:26px 0 0}
+.pf-blog-item{border:1px solid #232019;border-radius:16px;padding:18px 20px}
+.pf-blog-item h2{margin:0 0 6px;font-size:1.08rem;font-weight:800;line-height:1.4}
+.pf-blog-item h2 a{text-decoration:none}
+.pf-blog-item p{margin:0 0 8px;color:#b9b2a9;font-size:15px;line-height:1.7}
+.pf-blog-item .pf-blog-date{color:#8b847c;font-size:13px}
+.pf-related{margin:34px 0 0;border-top:1px solid #232019;padding-top:22px}
+.pf-related h2{font-size:1.05rem;margin:0 0 12px}
+.pf-related ul{margin:0;padding-inline-start:1.2em}
+.pf-related li{margin:0 0 8px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ahmedgaber.site/#person", "name": "Ahmed Gaber", "alternateName": "أحمد جابر", "url": "https://ahmedgaber.site/", "jobTitle": "WordPress, Shopify & E-commerce Developer", "sameAs": ["https://www.linkedin.com/in/ahmadgaber-wp/", "https://github.com/ahmadjaper", "https://himalayas.app/@ahmedgaber5", "https://nafezly.com/u/ahmadjaper"]}, {"@type": "Article", "@id": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/#article", "headline": "From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed", "description": "How I took a WooCommerce store in Egypt from the 50s to 90+ on mobile PageSpeed: caching, WebP images, critical CSS, deferred JavaScript, and moving the filtering off an unstable plugin.", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://ahmedgaber.site/#person"}, "publisher": {"@id": "https://ahmedgaber.site/#person"}, "mainEntityOfPage": {"@id": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/#webpage"}, "image": ["https://ahmedgaber.site/og-image.png"], "about": {"@type": "WebPage", "url": "https://ahmedgaber.site/work/forbed/", "name": "Forbed case study"}, "keywords": "WordPress developer Egypt"}, {"@type": "WebPage", "@id": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/#webpage", "url": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/", "name": "From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed", "inLanguage": "en", "isPartOf": {"@id": "https://ahmedgaber.site/#website"}, "breadcrumb": {"@id": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/#breadcrumb"}}, {"@type": "WebSite", "@id": "https://ahmedgaber.site/#website", "url": "https://ahmedgaber.site/", "name": "Ahmed Gaber", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedgaber.site/#person"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedgaber.site/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ahmedgaber.site/blog/"}, {"@type": "ListItem", "position": 3, "name": "From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed", "item": "https://ahmedgaber.site/blog/forbed-pagespeed-50-to-90/"}]}]}</script>
+</head>
+<body>
+<div class="pf" dir="ltr" lang="en">
+<header class="pf-nav"><div class="pf-wrap pf-nav-in"><a href="/" class="pf-logo" aria-label="Ahmed Gaber"><span class="pf-logo-mark">AG</span><span class="pf-logo-text">Ahmed Gaber</span></a><nav class="pf-tabs" aria-label="Main"><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav><div class="pf-nav-actions"><a href="/ar/blog/forbed-pagespeed-50-to-90" class="pf-lang" title="Language">العربية</a><a href="/contact/" class="pf-hire">Hire me<span aria-hidden="true">↗</span></a></div></div></header>
+<main class="pf-main"><section class="pf-sec"><div class="pf-wrap">
+<p class="pf-eyebrow"><a href="/blog/">Blog</a></p>
+<h1 class="pf-h2">From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed</h1>
+<p class="pf-sub">A WooCommerce mattress store in Arabic that scored in the 50s on mobile PageSpeed Insights. These are the changes that moved it past 90, in the order I made them.</p>
+<p class="pf-artmeta">Ahmed Gaber · 27 December 2026 · <a href="/work/forbed/">Case study: Forbed case study</a></p>
+<article class="pf-article">
+<p>Forbed is an Arabic WooCommerce store for mattresses and furniture. When I took it on, mobile PageSpeed Insights was scoring in the 50s. It now scores 90+. Nothing about that number is magic, and none of it came from a single plugin.</p>
+<p>These are the changes that moved it, in the order I made them.</p>
+
+<h2>1. Start with what is actually loading</h2>
+<p>Before changing anything, the page has to be read as a browser reads it: how many requests, how large the images are, how much JavaScript runs before the page becomes usable. On a WooCommerce store the answer is usually the same: large images, a theme with extra scripts, and plugins that load on every page whether the page needs them or not.</p>
+
+<h2>2. Caching</h2>
+<p>Page caching is the first real gain, because it removes the work of building the page on every visit. On a store it has to be done carefully, since cart and checkout pages must never be served from cache. Once caching is correct, everything after it is measured on a page that is actually being served fast.</p>
+
+<h2>3. Images to WebP</h2>
+<p>A furniture store is an image store. Product photos are the heaviest thing on the page, and they are usually uploaded as large JPEGs. Converting them to WebP and serving the right size for each placement cut the page weight without touching how the store looks.</p>
+
+<h2>4. Critical CSS</h2>
+<p>The browser should be able to paint the top of the page without waiting for the full stylesheet. Inlining the CSS needed for the first screen and loading the rest after lets the page show something immediately, which is what the mobile score rewards.</p>
+
+<h2>5. Deferring JavaScript</h2>
+<p>A WooCommerce page loads JavaScript for the theme, the slider, the filters and the tracking tags. Most of it is not needed to see the page. Deferring it means the content appears first and the interactive parts arrive after, instead of blocking the first paint.</p>
+
+<h2>6. Moving the filtering to a stable plugin</h2>
+<p>The filtering was the unstable part of the store. Filters that break do two things at once: they slow the category pages, and they create URLs that should not be indexed. Replacing the filtering with a stable plugin fixed the speed problem and stopped new bad URLs from appearing.</p>
+
+<h2>What I would not promise</h2>
+<p>A PageSpeed score is a measurement of one page, on one device profile, at one moment. It is not a ranking guarantee, and it is not the same thing as a fast store for a real customer on a mobile network. What I can say is what changed: the page went from the 50s to 90+ on mobile, and the store still works the same way for the customer.</p>
+
+<h2>The order matters</h2>
+<p>Caching before images, images before CSS, CSS before JavaScript, and the filtering fixed before any of it is measured again. If you fix the filters last, you spend a week optimising a page that is still generating the wrong URLs.</p>
+<p>If your WooCommerce store is slow and you are in Egypt or working remotely, <a href="/contact/">send me the URL</a> and I will tell you what I see before we talk about price.</p>
+</article>
+<div class="pf-related"><h2>More notes</h2><ul><li><a href="/blog/woocommerce-variations-vat-alarm-store/">WooCommerce variations and Egyptian VAT: how I built Alarm Store</a></li><li><a href="/blog/woocommerce-filters-indexing/">Why WooCommerce filters break indexing, and how I fixed it on Forbed</a></li><li><a href="/blog/arabic-rtl-woocommerce-checklist/">Arabic RTL in WooCommerce and WordPress: the checklist I use</a></li></ul></div>
+</div></section></main>
+<footer class="pf-footer"><div class="pf-wrap pf-footer-in"><span>© 2026 Ahmed Gaber · Cairo, Egypt</span><span>Built and maintained by me.</span></div></footer>
+</div>
+</body>
+</html>

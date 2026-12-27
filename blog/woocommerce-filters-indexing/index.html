@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why WooCommerce filters break indexing, and how I fixed it on Forbed</title>
+<meta name="description" content="WooCommerce filter pages can create duplicate URLs that break indexing. What I fixed on Forbed: the filter itself, canonical URLs, and keeping filtered views out of the sitemap." />
+<meta name="author" content="Ahmed Gaber" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+<link rel="canonical" href="https://ahmedgaber.site/blog/woocommerce-filters-indexing/" />
+<link rel="alternate" hreflang="en" href="https://ahmedgaber.site/blog/woocommerce-filters-indexing/" /><link rel="alternate" hreflang="ar" href="https://ahmedgaber.site/ar/blog/woocommerce-filters-indexing/" /><link rel="alternate" hreflang="x-default" href="https://ahmedgaber.site/blog/woocommerce-filters-indexing/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ahmed Gaber" />
+<meta property="og:url" content="https://ahmedgaber.site/blog/woocommerce-filters-indexing/" />
+<meta property="og:title" content="Why WooCommerce filters break indexing, and how I fixed it on Forbed" />
+<meta property="og:description" content="WooCommerce filter pages can create duplicate URLs that break indexing. What I fixed on Forbed: the filter itself, canonical URLs, and keeping filtered views out of the sitemap." />
+<meta property="og:image" content="https://ahmedgaber.site/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Why WooCommerce filters break indexing, and how I fixed it on Forbed" />
+<meta name="twitter:description" content="WooCommerce filter pages can create duplicate URLs that break indexing. What I fixed on Forbed: the filter itself, canonical URLs, and keeping filtered views out of the sitemap." />
+<meta name="theme-color" content="#0a0908" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+<link rel="apple-touch-icon" href="/icon-512.png" />
+<link rel="me" href="https://www.linkedin.com/in/ahmadgaber-wp/" />
+<link rel="me" href="https://github.com/ahmadjaper" />
+<link rel="stylesheet" href="/assets/index-B53mgYRn.css" />
+<style>
+body{background:#0a0908;color:#f7f2ea;margin:0}
+.pf-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.pf-article{max-width:46em;margin:26px 0 0;font-size:16.5px;line-height:1.85}
+.pf-article h2{margin:36px 0 10px;font-size:1.22rem;line-height:1.35;font-weight:800;color:#f7f2ea}
+.pf-article h3{margin:26px 0 8px;font-size:1.05rem;font-weight:700}
+.pf-article p{margin:0 0 15px}
+.pf-article ul,.pf-article ol{margin:0 0 18px;padding-inline-start:1.25em}
+.pf-article li{margin:0 0 9px}
+.pf-article a{color:#8ecdf7;text-decoration:none;border-bottom:1px solid rgba(142,205,247,.35)}
+.pf-article a:hover{border-bottom-color:#8ecdf7}
+.pf-article strong{color:#fff}
+.pf-article code{background:#171512;padding:2px 6px;border-radius:6px;font-size:.9em}
+.pf-artmeta{margin:14px 0 0;color:#a9a29a;font-size:14px}
+.pf-blog-list{display:grid;gap:16px;margin:26px 0 0}
+.pf-blog-item{border:1px solid #232019;border-radius:16px;padding:18px 20px}
+.pf-blog-item h2{margin:0 0 6px;font-size:1.08rem;font-weight:800;line-height:1.4}
+.pf-blog-item h2 a{text-decoration:none}
+.pf-blog-item p{margin:0 0 8px;color:#b9b2a9;font-size:15px;line-height:1.7}
+.pf-blog-item .pf-blog-date{color:#8b847c;font-size:13px}
+.pf-related{margin:34px 0 0;border-top:1px solid #232019;padding-top:22px}
+.pf-related h2{font-size:1.05rem;margin:0 0 12px}
+.pf-related ul{margin:0;padding-inline-start:1.2em}
+.pf-related li{margin:0 0 8px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ahmedgaber.site/#person", "name": "Ahmed Gaber", "alternateName": "أحمد جابر", "url": "https://ahmedgaber.site/", "jobTitle": "WordPress, Shopify & E-commerce Developer", "sameAs": ["https://www.linkedin.com/in/ahmadgaber-wp/", "https://github.com/ahmadjaper", "https://himalayas.app/@ahmedgaber5", "https://nafezly.com/u/ahmadjaper"]}, {"@type": "Article", "@id": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/#article", "headline": "Why WooCommerce filters break indexing, and how I fixed it on Forbed", "description": "WooCommerce filter pages can create duplicate URLs that break indexing. What I fixed on Forbed: the filter itself, canonical URLs, and keeping filtered views out of the sitemap.", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://ahmedgaber.site/#person"}, "publisher": {"@id": "https://ahmedgaber.site/#person"}, "mainEntityOfPage": {"@id": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/#webpage"}, "image": ["https://ahmedgaber.site/og-image.png"], "about": {"@type": "WebPage", "url": "https://ahmedgaber.site/work/forbed/", "name": "Forbed case study"}, "keywords": "WooCommerce developer Egypt"}, {"@type": "WebPage", "@id": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/#webpage", "url": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/", "name": "Why WooCommerce filters break indexing, and how I fixed it on Forbed", "inLanguage": "en", "isPartOf": {"@id": "https://ahmedgaber.site/#website"}, "breadcrumb": {"@id": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/#breadcrumb"}}, {"@type": "WebSite", "@id": "https://ahmedgaber.site/#website", "url": "https://ahmedgaber.site/", "name": "Ahmed Gaber", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedgaber.site/#person"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedgaber.site/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ahmedgaber.site/blog/"}, {"@type": "ListItem", "position": 3, "name": "Why WooCommerce filters break indexing, and how I fixed it on Forbed", "item": "https://ahmedgaber.site/blog/woocommerce-filters-indexing/"}]}]}</script>
+</head>
+<body>
+<div class="pf" dir="ltr" lang="en">
+<header class="pf-nav"><div class="pf-wrap pf-nav-in"><a href="/" class="pf-logo" aria-label="Ahmed Gaber"><span class="pf-logo-mark">AG</span><span class="pf-logo-text">Ahmed Gaber</span></a><nav class="pf-tabs" aria-label="Main"><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav><div class="pf-nav-actions"><a href="/ar/blog/woocommerce-filters-indexing" class="pf-lang" title="Language">العربية</a><a href="/contact/" class="pf-hire">Hire me<span aria-hidden="true">↗</span></a></div></div></header>
+<main class="pf-main"><section class="pf-sec"><div class="pf-wrap">
+<p class="pf-eyebrow"><a href="/blog/">Blog</a></p>
+<h1 class="pf-h2">Why WooCommerce filters break indexing, and how I fixed it on Forbed</h1>
+<p class="pf-sub">Layered filters make a store feel fast to shop in and can quietly fill Google with thousands of URLs that should not exist. What the problem looks like and what I changed.</p>
+<p class="pf-artmeta">Ahmed Gaber · 27 December 2026 · <a href="/work/forbed/">Case study: Forbed case study</a></p>
+<article class="pf-article">
+<p>Filters are one of the reasons people choose WooCommerce. A customer narrows a category by size, color or price and finds the product faster. The same feature is one of the most common causes of an indexing problem, and it rarely shows up until the store has been live for a while.</p>
+
+<h2>How filters create pages you never wrote</h2>
+<p>Every time a filter is applied, the store builds a new view of the category. Depending on the plugin, that view has its own URL: either a query string on the category, or a path that looks like a real page. If nothing tells Google that these views are not separate pages, it will crawl them, and on a store with a few hundred products the number of combinations runs into the thousands.</p>
+<p>The result is not a penalty. It is worse: it is quiet. Google spends its crawl budget on filter combinations instead of your products, product pages get discovered more slowly, and the store ends up with pages that compete with each other for the same category.</p>
+
+<h2>What was wrong on Forbed</h2>
+<p>On Forbed the filtering was producing URLs that should not have existed, and the canonical tags were not pointing the filtered views back at the clean category. Two separate problems that make each other worse: the filters kept generating pages, and the pages were telling Google they were legitimate.</p>
+
+<h2>What I changed</h2>
+<ul>
+<li><strong>The filter itself.</strong> The filtering was moved to a stable plugin, so it stopped generating broken URLs and stopped slowing the category pages.</li>
+<li><strong>Canonical URLs.</strong> Filtered views now point at the clean category URL, so Google has one address for the category instead of many.</li>
+<li><strong>The catalog structure.</strong> The categories were restructured so the clean category page is the one that should rank, not a filtered variation of it.</li>
+</ul>
+
+<h2>How to check your own store</h2>
+<ol>
+<li>Search Google for <code>site:yourdomain.com</code> and look at what comes back. If you see filter URLs ranking above categories, the problem is already there.</li>
+<li>Open a filtered category, view the page source, and read the canonical tag. If it points at the filtered URL, that is the bug.</li>
+<li>Check the sitemap. Filtered URLs should not be in it.</li>
+<li>In Search Console, look at the Pages report and check how many URLs are indexed compared to how many products you actually have.</li>
+</ol>
+
+<h2>What to expect after the fix</h2>
+<p>Nothing happens overnight. The bad URLs have to be recrawled and dropped, the clean category has to be recrawled and understood, and that takes weeks, not days. What changes immediately is that the store stops creating new problems every day.</p>
+<p>If you run a WooCommerce store and suspect the filters are costing you traffic, <a href="/contact/">send me the URL</a> and I will check the canonicals before anything else.</p>
+</article>
+<div class="pf-related"><h2>More notes</h2><ul><li><a href="/blog/woocommerce-variations-vat-alarm-store/">WooCommerce variations and Egyptian VAT: how I built Alarm Store</a></li><li><a href="/blog/forbed-pagespeed-50-to-90/">From the 50s to 90+ on mobile PageSpeed: what actually moved Forbed</a></li><li><a href="/blog/arabic-rtl-woocommerce-checklist/">Arabic RTL in WooCommerce and WordPress: the checklist I use</a></li></ul></div>
+</div></section></main>
+<footer class="pf-footer"><div class="pf-wrap pf-footer-in"><span>© 2026 Ahmed Gaber · Cairo, Egypt</span><span>Built and maintained by me.</span></div></footer>
+</div>
+</body>
+</html>
